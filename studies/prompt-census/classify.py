@@ -3,7 +3,7 @@
 
     classify.py <scan.jsonl> <out.json>
 
-The labels were assigned by one reader (Anton's agent, not a second person) after reading
+The labels were assigned by one reader (the owner's agent, not a second person) after reading
 two findings in context from each of the 468 groups of (source, file, rule, severity,
 first code point), see ../README.md. This file is those readings written down as rules,
 in order; the first rule that matches a finding labels it. Nothing is unlabeled: the
