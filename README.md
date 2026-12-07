@@ -4,7 +4,7 @@
 
 [![npm](https://img.shields.io/npm/v/@anthonymercer/ghostchars)](https://www.npmjs.com/package/@anthonymercer/ghostchars)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Live demo](https://img.shields.io/badge/demo-the%20UV%20lamp-8f73ff)](https://antonsoo.github.io/ghostchars/)
+[![Live demo](https://img.shields.io/badge/demo-the%20UV%20lamp-8f73ff)](https://anthonymerx.github.io/ghostchars/)
 
 ![ghostchars scanning two files in a terminal, showing a Trojan Source bidi-override finding and a Hangul-filler homoglyph finding](docs/assets/cli-hero.png)
 
@@ -36,7 +36,7 @@ package on npm is a different, unrelated project.
 Or install from source:
 
 ```sh
-git clone https://github.com/antonsoo/ghostchars.git && cd ghostchars
+git clone https://github.com/anthonymerx/ghostchars.git && cd ghostchars
 npm install && npm run build
 node dist/cli.js .
 ```
@@ -49,7 +49,7 @@ node dist/cli.js .
 - **CLI** (`ghostchars`): scans a path or a `git`-tracked repo, `pretty`/`json`/`sarif`/`github` output, `--fix`/`--dry-run`, `.ghostcharsrc.json` config, a `reveal` subcommand.
 - **GitHub Action** (`action.yml`): inline PR annotations or SARIF upload to code scanning.
 - **pre-commit hook** (`.pre-commit-hooks.yaml`).
-- **Web app**, "the UV lamp": paste text, watch hidden characters glow, entirely client-side (the page's Content-Security-Policy, `connect-src 'self'`, has the browser refuse to send the text anywhere). <https://antonsoo.github.io/ghostchars/>
+- **Web app**, "the UV lamp": paste text, watch hidden characters glow, entirely client-side (the page's Content-Security-Policy, `connect-src 'self'`, has the browser refuse to send the text anywhere). <https://anthonymerx.github.io/ghostchars/>
 
 **Code scans:** `ghostchars src --code` checks
 short names, styled letters, canonical variants and same-script lookalikes that
@@ -212,7 +212,7 @@ comments and language-specific whitespace before applying them.
 ### GitHub Action
 
 ```yaml
-- uses: antonsoo/ghostchars@main
+- uses: anthonymerx/ghostchars@main
   with:
     format: github # inline PR annotations
 ```
@@ -295,7 +295,7 @@ exit 1, not an execution failure. [Exact report examples](studies/discovery-evid
 
 ## The web app: "the UV lamp"
 
-<https://antonsoo.github.io/ghostchars/> -- paste text to reveal hidden characters as labelled chips, including controls inside confusable identifiers. Decoded payloads show escaped controls so they cannot reorder or conceal their own diagnostics. The bidi comparison keeps the real browser rendering beside the annotated logical order; finding locations select the exact source range, including after astral characters.
+<https://anthonymerx.github.io/ghostchars/> -- paste text to reveal hidden characters as labelled chips, including controls inside confusable identifiers. Decoded payloads show escaped controls so they cannot reorder or conceal their own diagnostics. The bidi comparison keeps the real browser rendering beside the annotated logical order; finding locations select the exact source range, including after astral characters.
 
 Review the sanitized text before copying it. Fixable characters are removed, while lookalike identifiers stay in the output and appear in a remaining-findings list. A successful scan or sanitize operation is **not a safety guarantee**. If clipboard access fails, the sanitized output is selected for manual copying.
 
@@ -474,4 +474,4 @@ See [SECURITY.md](SECURITY.md) for the security policy.
 
 ---
 
-<sub>Part of [Officina](https://antonsoo.github.io/officina/), a set of small open-source tools by [Anthony Mercer](https://github.com/antonsoo).</sub>
+<sub>Part of [Officina](https://anthonymerx.github.io/officina/), a set of small open-source tools by [Anthony Mercer](https://github.com/anthonymerx).</sub>

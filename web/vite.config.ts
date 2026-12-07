@@ -2,7 +2,7 @@ import { defineConfig } from 'vite';
 import { contentSecurityPolicy } from './vite.csp.ts';
 import { resolve } from 'node:path';
 
-// Served at https://antonsoo.github.io/ghostchars/
+// Served at https://anthonymerx.github.io/ghostchars/
 export default defineConfig({
   base: '/ghostchars/',
   plugins: [contentSecurityPolicy()],

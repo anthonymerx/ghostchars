@@ -8,7 +8,7 @@ ghostchars is a static-analysis / text-filtering tool, not a network service, an
 
 ## Reporting a vulnerability
 
-Please open a [GitHub Security Advisory](https://github.com/antonsoo/ghostchars/security/advisories/new) (private) rather than a public issue, or email the address on the maintainer's GitHub profile. Include a minimal reproduction if possible. There is no bug bounty; this is a personal open-source project, but reports are read and taken seriously.
+Please open a [GitHub Security Advisory](https://github.com/anthonymerx/ghostchars/security/advisories/new) (private) rather than a public issue, or email the address on the maintainer's GitHub profile. Include a minimal reproduction if possible. There is no bug bounty; this is a personal open-source project, but reports are read and taken seriously.
 
 ## Scope notes
 

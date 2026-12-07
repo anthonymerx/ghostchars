@@ -1,5 +1,5 @@
 // Bundles the CLI into a single self-contained dist/cli.js. Committed (see
-// README "Why dist/ is committed") because `npx github:antonsoo/ghostchars`
+// README "Why dist/ is committed") because `npx github:anthonymerx/ghostchars`
 // and the GitHub Action both need to run without a build step.
 import { build } from 'esbuild';
 

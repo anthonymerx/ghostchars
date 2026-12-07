@@ -303,7 +303,7 @@ character.
 
 ### Fixed
 
-- Installing from GitHub (`npm install github:antonsoo/ghostchars`) gave a
+- Installing from GitHub (`npm install github:anthonymerx/ghostchars`) gave a
   package with only the bundled CLI, so the documented library import failed;
   a `prepare` script now builds `dist/` on install. The README says how to
   install from GitHub and that the `ghostchars` package on npm is a different

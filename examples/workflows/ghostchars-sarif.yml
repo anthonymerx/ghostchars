@@ -21,7 +21,7 @@ jobs:
       - uses: actions/checkout@v7
 
       - name: Scan for invisible / deceptive Unicode
-        uses: antonsoo/ghostchars@main
+        uses: anthonymerx/ghostchars@main
         continue-on-error: true # let the SARIF upload run even if findings fail the step
         with:
           format: sarif

@@ -13,14 +13,14 @@
     "linter",
     "cli"
   ],
-  "homepage": "https://antonsoo.github.io/ghostchars/",
-  "bugs": "https://github.com/antonsoo/ghostchars/issues",
+  "homepage": "https://anthonymerx.github.io/ghostchars/",
+  "bugs": "https://github.com/anthonymerx/ghostchars/issues",
   "publishConfig": {
     "access": "public"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/antonsoo/ghostchars.git"
+    "url": "git+https://github.com/anthonymerx/ghostchars.git"
   },
   "license": "MIT",
   "author": "Anthony Mercer",

@@ -13,8 +13,8 @@ app.innerHTML = `
     <header class="topbar">
       <div class="brand"><span class="brand-mark" aria-hidden="true"></span>ghostchars</div>
       <nav>
-        <a href="https://github.com/antonsoo/ghostchars" target="_blank" rel="noopener">Source</a>
-        <a href="https://github.com/antonsoo/ghostchars#readme" target="_blank" rel="noopener">Docs</a>
+        <a href="https://github.com/anthonymerx/ghostchars" target="_blank" rel="noopener">Source</a>
+        <a href="https://github.com/anthonymerx/ghostchars#readme" target="_blank" rel="noopener">Docs</a>
       </nav>
     </header>
 
@@ -100,7 +100,7 @@ app.innerHTML = `
     </main>
 
     <footer>
-      <span>ghostchars -- MIT licensed -- <a href="https://github.com/antonsoo/ghostchars">github.com/antonsoo/ghostchars</a></span>
+      <span>ghostchars -- MIT licensed -- <a href="https://github.com/anthonymerx/ghostchars">github.com/anthonymerx/ghostchars</a></span>
       <span>by Anthony Mercer</span>
     </footer>
   </div>

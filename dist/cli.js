@@ -30739,7 +30739,7 @@ function formatSarif(report) {
   const rules = Object.entries(RULE_DESCRIPTIONS).map(([id, description]) => ({
     id,
     shortDescription: { text: description },
-    helpUri: "https://github.com/antonsoo/ghostchars#detections"
+    helpUri: "https://github.com/anthonymerx/ghostchars#detections"
   }));
   const results = report.files.flatMap(
     (file) => file.findings.map((f) => ({
@@ -30769,7 +30769,7 @@ function formatSarif(report) {
         tool: {
           driver: {
             name: "ghostchars",
-            informationUri: "https://github.com/antonsoo/ghostchars",
+            informationUri: "https://github.com/anthonymerx/ghostchars",
             version: VERSION,
             rules
           }
