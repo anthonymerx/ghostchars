@@ -118,21 +118,19 @@ describe('the ideographic space', () => {
 describe('the command line', () => {
   const cli = fileURLToPath(new URL('../dist/cli.js', import.meta.url));
 
-  it('writes a long report whole to a pipe', () => {
+  it.each(['json', 'sarif', 'github', 'pretty'])('writes a whole %s report to a pipe', (format) => {
     // 3,000 findings: 2.2 MB of JSON. Until 0.1.4 the process exited with the output still
     // in flight, and a pipe (a CI log, `| jq`) got its first 65,536 bytes.
     const dir = mkdtempSync(join(tmpdir(), 'ghostchars-pipe-'));
     try {
       const file = join(dir, 'many.txt');
       writeFileSync(file, Array.from({ length: 3000 }, (_, i) => `line ${i} has a zero\u200bwidth space\n`).join(''));
-      for (const format of ['json', 'sarif', 'github', 'pretty']) {
-        const piped = spawnSync(process.execPath, [cli, file, '--format', format], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
-        expect(piped.status).toBe(0);
-        expect(piped.stdout.length).toBeGreaterThan(500_000);
-        if (format === 'json') expect(JSON.parse(piped.stdout).results[0].findings).toHaveLength(3000);
-        if (format === 'sarif') expect(JSON.parse(piped.stdout).runs[0].results).toHaveLength(3000);
-        if (format === 'github') expect(piped.stdout.trimEnd().split('\n')).toHaveLength(3000);
-      }
+      const piped = spawnSync(process.execPath, [cli, file, '--format', format], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+      expect(piped.status).toBe(0);
+      expect(piped.stdout.length).toBeGreaterThan(500_000);
+      if (format === 'json') expect(JSON.parse(piped.stdout).results[0].findings).toHaveLength(3000);
+      if (format === 'sarif') expect(JSON.parse(piped.stdout).runs[0].results).toHaveLength(3000);
+      if (format === 'github') expect(piped.stdout.trimEnd().split('\n')).toHaveLength(3000);
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
