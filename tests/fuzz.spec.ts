@@ -2,6 +2,7 @@
 // for any string, however hostile: it never throws; its output is clean by its own scanner (and
 // so sanitizing twice changes nothing); and it only ever deletes hidden characters, never a
 // visible one. The strings are random draws from the code points the rules care about.
+import { cpuUsage } from 'node:process';
 import { describe, expect, it } from 'vitest';
 import { reveal, sanitize, scanText } from '../src/core/index.js';
 import { indexToPosition, positionIndex } from '../src/core/rules/position.js';
@@ -119,15 +120,22 @@ describe('positions and scale', () => {
     }
   });
 
-  it('thirty thousand stray selectors are scanned and removed in well under a second each', () => {
+  it('scanning and removing thirty thousand stray selectors each stay within the CPU budget', () => {
     // Each finding used to rescan the text from its start for its line and column, and each
     // removal used to copy the rest of the text: 2.7 s to scan this and 3.6 s to sanitize it.
     const text = 'a︀'.repeat(30_000);
-    let started = performance.now();
-    expect(scanText(text).findings).toHaveLength(30_000);
-    expect(performance.now() - started).toBeLessThan(1500);
-    started = performance.now();
-    expect(sanitize(text).text).toBe('a'.repeat(30_000));
-    expect(performance.now() - started).toBeLessThan(1500);
+    // Measure the synchronous work even when the runner shares its CPUs with other jobs.
+    const budgetMicros = 1_500_000;
+    const scanStart = cpuUsage();
+    const findings = scanText(text).findings;
+    const scanTime = cpuUsage(scanStart);
+    expect(findings).toHaveLength(30_000);
+    expect(scanTime.user + scanTime.system).toBeLessThan(budgetMicros);
+
+    const sanitizeStart = cpuUsage();
+    const cleaned = sanitize(text).text;
+    const sanitizeTime = cpuUsage(sanitizeStart);
+    expect(cleaned).toBe('a'.repeat(30_000));
+    expect(sanitizeTime.user + sanitizeTime.system).toBeLessThan(budgetMicros);
   });
 });
