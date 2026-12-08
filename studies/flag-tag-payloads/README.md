@@ -102,7 +102,7 @@ and checked with a clean tree against GitHub's branch head. All 59 changed files
 matched their pinned raw URLs; the [publication receipt](results/publication.json)
 includes the committed CLI bundle, fixtures and evidence.
 
-The existing [static inspector](https://antonsoo.github.io/ghostchars/) was
+The existing [static inspector](https://anthonymerx.github.io/ghostchars/) was
 updated by a normal fast-forward push to `gh-pages`, revision
 `6fd27089211a7e5e9369506da02e9363922835d9`. All
 [32 served files](results/hosted-bytes.json) match the clean tested build.

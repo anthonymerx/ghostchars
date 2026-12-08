@@ -11,7 +11,7 @@ Line resets discard both stacks. Every control, unmatched-pop diagnostic and
 unterminated opening remains reported. The stack bookkeeping is linear; the
 full scanner still includes finding sorting and other rules.
 
-The source and [live demo](https://antonsoo.github.io/ghostchars/) now include
+The source and [live demo](https://anthonymerx.github.io/ghostchars/) now include
 the correction. The [publication receipt](publication.json) checks served HTML,
 JavaScript, worker and CSS against the tested build, and repeats the dense-input
 scan and copy workflow offline in hosted Chromium and Firefox. No npm package
