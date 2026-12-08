@@ -5,7 +5,7 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { URL } from 'node:url';
 import assert from 'node:assert/strict';
 
-const site = process.argv[2] || 'https://antonsoo.github.io/ghostchars/';
+const site = process.argv[2] || 'https://anthonymerx.github.io/ghostchars/';
 const output = new URL('results/hosted-browser.json', import.meta.url);
 const cases = JSON.parse(await readFile(new URL('cases.json', import.meta.url), 'utf8'));
 const selected = ['wrapped-0', 'registered-gbsct', 'suffix-gbsct'].map(id => cases.find(item => item.id === id));
